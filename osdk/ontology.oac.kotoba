@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tatara
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tataramanufacturingplantgraph.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tatara")
+  (:iri-base "https://itonami.cloud/ns/tatara-manufacturing-plant-graph#")
+
+  (class :tatara-manufacturing-plant-graph/ManufacturingPlant
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/facilityName :tatara-manufacturing-plant-graph/latitude :tatara-manufacturing-plant-graph/longitude :tatara-manufacturing-plant-graph/countryCode :tatara-manufacturing-plant-graph/headcountEstimate :tatara-manufacturing-plant-graph/floorAreaSquareMeters])
+    (:invariant "No property in ManufacturingPlant may reference an individual person; headcountEstimate is a facility-level aggregate only (G4 Charter Rider")
+    (:meaning "Enforces that headcountEstimate is treated as a disclosed aggregate size metric and never as individual worker data."))
+
+  (class :tatara-manufacturing-plant-graph/LogisticsCorridor
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/corridorName :tatara-manufacturing-plant-graph/originRegion :tatara-manufacturing-plant-graph/destinationRegion :tatara-manufacturing-plant-graph/averageTransitDays :tatara-manufacturing-plant-graph/chokepointDependencyRatio :tatara-manufacturing-plant-graph/annualVolumeTonnes])
+    (:invariant "Chokepoint data must not be exposed through any action or query that implies targeting or sanctioning (G2 resilience-map constraint).")
+    (:meaning "Ensures chokepoint records are used for resilience mapping and redundancy analysis, never as targeting lists."))
+
+  (class :tatara-manufacturing-plant-graph/SupplyLineage
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/supplierPlantId :tatara-manufacturing-plant-graph/receiverNodeId :tatara-manufacturing-plant-graph/productCategory :tatara-manufacturing-plant-graph/annualSupplyVolume :tatara-manufacturing-plant-graph/substitutionReadiness :tatara-manufacturing-plant-graph/lastVerified])
+    (:invariant "Every SupplyLineage must have exactly one supplierPlantId referencing a valid ManufacturingPlant; bidirectional or ambiguous references are")
+    (:meaning "Maintains the directed kabuto (who supplies whom) semantics of supply relationships."))
+
+  (class :tatara-manufacturing-plant-graph/Chokepoint
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/chokepointName :tatara-manufacturing-plant-graph/chokepointType :tatara-manufacturing-plant-graph/latitude :tatara-manufacturing-plant-graph/longitude :tatara-manufacturing-plant-graph/exportDependenceRatio :tatara-manufacturing-plant-graph/disruptionSeverityScore])
+    (:invariant "concentrationTier must be derivable deterministically from hhiValue using fixed thresholds: low (<1000), moderate (1000–2500), high (2500–50")
+    (:meaning "Guards the qualitative tier assignment against numerical drift."))
+
+  (class :tatara-manufacturing-plant-graph/SectorConcentration
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/sectorCode :tatara-manufacturing-plant-graph/countryCode :tatara-manufacturing-plant-graph/hhiValue :tatara-manufacturing-plant-graph/concentrationTier :tatara-manufacturing-plant-graph/reshoringFeasibility :tatara-manufacturing-plant-graph/lastVerified])
+    (:invariant "status transitions must follow: proposed → approved → in-progress → completed | cancelled; no backward or skip transitions are permitted.")
+    (:meaning "Enforces valid state transitions for reshoring plans."))
+
+  (class :tatara-manufacturing-plant-graph/ReshoringPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:tatara-manufacturing-plant-graph/DomainGovernedArtifact])
+    (:primary-key :tatara-manufacturing-plant-graph/entityId)
+    (:required [:tatara-manufacturing-plant-graph/entityId :tatara-manufacturing-plant-graph/planName :tatara-manufacturing-plant-graph/targetSectorCode :tatara-manufacturing-plant-graph/targetCountryCode :tatara-manufacturing-plant-graph/plannedCapacityUnits :tatara-manufacturing-plant-graph/status :tatara-manufacturing-plant-graph/riskMitigationScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposed or tracked plan to relocate or expand domestic manufacturing capacity in response to concentration or chokepoint risk."))
+
+  (relation :tatara-manufacturing-plant-graph/plantFeedsCorridor
+    (:from :tatara-manufacturing-plant-graph/ManufacturingPlant)
+    (:to :tatara-manufacturing-plant-graph/LogisticsCorridor)
+    (:foreign-key :tatara-manufacturing-plant-graph/entityId))
+
+  (relation :tatara-manufacturing-plant-graph/plantSuppliesLineage
+    (:from :tatara-manufacturing-plant-graph/ManufacturingPlant)
+    (:to :tatara-manufacturing-plant-graph/SupplyLineage)
+    (:foreign-key :tatara-manufacturing-plant-graph/entityId))
+
+  (relation :tatara-manufacturing-plant-graph/corridorPassesChokepoint
+    (:from :tatara-manufacturing-plant-graph/LogisticsCorridor)
+    (:to :tatara-manufacturing-plant-graph/Chokepoint)
+    (:foreign-key :tatara-manufacturing-plant-graph/entityId))
+
+  (relation :tatara-manufacturing-plant-graph/sectorConcentratedInCountry
+    (:from :tatara-manufacturing-plant-graph/SectorConcentration)
+    (:to :tatara-manufacturing-plant-graph/ManufacturingPlant)
+    (:foreign-key :tatara-manufacturing-plant-graph/entityId))
+
+  (relation :tatara-manufacturing-plant-graph/reshoringPlanAddressesConcentration
+    (:from :tatara-manufacturing-plant-graph/ReshoringPlan)
+    (:to :tatara-manufacturing-plant-graph/SectorConcentration)
+    (:foreign-key :tatara-manufacturing-plant-graph/entityId))
+
+  (action :tatara-manufacturing-plant-graph/register-plant-facility
+    (:target :tatara-manufacturing-plant-graph/ManufacturingPlant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification."))
+
+  (action :tatara-manufacturing-plant-graph/compute-sector-hhi
+    (:target :tatara-manufacturing-plant-graph/SectorConcentration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution."))
+
+  (action :tatara-manufacturing-plant-graph/flag-chokepoint-dependency
+    (:target :tatara-manufacturing-plant-graph/Chokepoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data."))
+
+  (action :tatara-manufacturing-plant-graph/propose-reshoring-plan
+    (:target :tatara-manufacturing-plant-graph/ReshoringPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new reshoring plan targeting a specific sector-country concentration risk, with planned capacity and risk mitigation scoring."))
+
+  (action :tatara-manufacturing-plant-graph/verify-supply-lineage
+    (:target :tatara-manufacturing-plant-graph/SupplyLineage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score."))
+
+)
