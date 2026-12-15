@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tatara-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTatara",
+  "ontologySha256": "34d892609ba3f555e99aed7d4a4d96448e0c3dcaa6d355246f131645e9c3f9ae",
+  "ontologyMetadataSha256": "51881f44b4270fa8131e75de56ccbb746153b52e04abb073b0025db53993f16d",
+  "sdkTreeSha256": "68e88216b55cf4286b033d85f5964e69d3503f8a96fc3ef43b61e61c4cee7e30",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1e02ecb6b696995bf11f6b4cdaa6746235612ceb573eb7c78a058b7b26c33678"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1d9f8160b65957030a864e7c5296583cda0eef09bca0496dd18c279beb3c6779"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f288020e7124b359c6255ee6598caf0ece73705b77b494462d4079dcd43d3d14"
+    },
+    {
+      "path": "sdk/ontology/actions/computeSectorHhi.ts",
+      "sha256": "ec4a912edd1f06e0011ae4f28f883c45b576245fc9e346dd038ba622e1663b57"
+    },
+    {
+      "path": "sdk/ontology/actions/flagChokepointDependency.ts",
+      "sha256": "98e6184029c87578b1574140e7e2b6b23f2ed4b7d92b77aeb33c93f7b41f9f02"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeReshoringPlan.ts",
+      "sha256": "8c120d266db7380d8813c50c04f9e6d3f53fb5554f331c4afe754f01ea5c3087"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPlantFacility.ts",
+      "sha256": "6cff85c1902a296e94497a81535c85d02427ffcf394b1839c69f2b14dd317542"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySupplyLineage.ts",
+      "sha256": "88624ac1a7e5953994bb86eeb15ed56cb51b260105ec94930d4902fdec657f51"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "26a714a8c4196b111233ddc6d7b88b71fa4d56ff32258bc26d53d72c970ba578"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "962f9f808372181684b9d849aebed87935ed4b30ea428aa290896f305da10666"
+    },
+    {
+      "path": "sdk/ontology/objects/Chokepoint.ts",
+      "sha256": "fc778e247923467e0c2f683e8c04d4fdbc7056cc0d156fdc202ed95cb596612e"
+    },
+    {
+      "path": "sdk/ontology/objects/LogisticsCorridor.ts",
+      "sha256": "44012db2fcdbd4d3ef27691fd00011380f32ea99eeca18845be30ca8e64cb5c9"
+    },
+    {
+      "path": "sdk/ontology/objects/ManufacturingPlant.ts",
+      "sha256": "b488c28d7587c2b70f26241505817c38e5c3466a70b6a3d2087f45901c2c0fb3"
+    },
+    {
+      "path": "sdk/ontology/objects/ReshoringPlan.ts",
+      "sha256": "ae3283a76512e25eb3813e814f2e9481b10d144aabb1ddb934fd071993633261"
+    },
+    {
+      "path": "sdk/ontology/objects/SectorConcentration.ts",
+      "sha256": "6bb8b7ff016f1fcb80c84994f6e35a88683475746383a7fd657adc61670fe44f"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyLineage.ts",
+      "sha256": "9969e5514d2d8e21df0a4739535d3eedf3545f82475db6fa5f097a8d387011a3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
