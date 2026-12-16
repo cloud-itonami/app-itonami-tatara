@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifySupplyLineage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    annualSupplyVolume: {
-      displayName: 'AnnualSupplyVolume';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,34 +47,34 @@ export namespace verifySupplyLineage {
       nullable: false;
       type: 'string';
     };
-    lastVerified: {
-      displayName: 'LastVerified';
+    lastVerifiedAt: {
+      displayName: 'LastVerifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    productCategory: {
-      displayName: 'ProductCategory';
+    lineageChainId: {
+      displayName: 'LineageChainId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    receiverNodeId: {
-      displayName: 'ReceiverNodeId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    substitutionReadiness: {
-      displayName: 'SubstitutionReadiness';
+    lineageDepth: {
+      displayName: 'LineageDepth';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'integer';
     };
-    supplierPlantId: {
-      displayName: 'SupplierPlantId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -89,13 +89,25 @@ export namespace verifySupplyLineage {
       nullable: false;
       type: 'string';
     };
+    verificationDigest: {
+      displayName: 'VerificationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    verificationStatus: {
+      displayName: 'VerificationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.
+   * Run verification checks on a supply lineage chain and update its verification status and digest.
    */
   export interface Params {
-    readonly annualSupplyVolume?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +119,29 @@ export namespace verifySupplyLineage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastVerified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly productCategory: ActionParam.PrimitiveType<'string'>;
+    readonly lineageChainId: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiverNodeId: ActionParam.PrimitiveType<'string'>;
+    readonly lineageDepth?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly substitutionReadiness?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supplierPlantId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.
+     * Run verification checks on a supply lineage chain and update its verification status and digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifySupplyLineage.Params,
@@ -140,30 +156,32 @@ export namespace verifySupplyLineage {
 }
 
 /**
- * Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.
+ * Run verification checks on a supply lineage chain and update its verification status and digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [annualSupplyVolume]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerified]
- * @param {ActionParam.PrimitiveType<"string">} productCategory
- * @param {ActionParam.PrimitiveType<"string">} receiverNodeId
- * @param {ActionParam.PrimitiveType<"double">} [substitutionReadiness]
- * @param {ActionParam.PrimitiveType<"string">} supplierPlantId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} lineageChainId
+ * @param {ActionParam.PrimitiveType<"integer">} [lineageDepth]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} verificationDigest
+ * @param {ActionParam.PrimitiveType<"string">} verificationStatus
  */
 export interface verifySupplyLineage extends ActionDefinition<verifySupplyLineage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifySupplyLineage';
-    description: 'Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.';
+    description: 'Run verification checks on a supply lineage chain and update its verification status and digest.';
     displayName: 'Verify Supply Lineage';
     modifiedEntities: {
       SupplyLineage: {

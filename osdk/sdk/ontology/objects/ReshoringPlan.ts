@@ -17,31 +17,46 @@ import type {
 
 export namespace ReshoringPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'destinationCountryCode'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedCapacityGainUnits'
     | 'executionMode'
     | 'governanceStatus'
-    | 'planName'
-    | 'plannedCapacityUnits'
-    | 'riskMitigationScore'
+    | 'ontologyVerificationState'
+    | 'planTitle'
+    | 'redundancyImprovementScore'
+    | 'repositoryAnchorId'
     | 'status'
-    | 'targetCountryCode'
     | 'targetSectorCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly concentrationRecords: SectorConcentration.ObjectSet;
+    readonly sectorConcentrationRecords: SectorConcentration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DestinationCountryCode'
+     */
+    readonly destinationCountryCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +72,12 @@ export namespace ReshoringPlan {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedCapacityGainUnits'
+     */
+    readonly estimatedCapacityGainUnits: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,33 +90,33 @@ export namespace ReshoringPlan {
     /**
      *   property status: active
      *
-     *   display name: 'PlanName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedCapacityUnits'
+     *   display name: 'PlanTitle'
      */
-    readonly plannedCapacityUnits: $PropType['integer'] | undefined;
+    readonly planTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskMitigationScore'
+     *   display name: 'RedundancyImprovementScore'
      */
-    readonly riskMitigationScore: $PropType['double'] | undefined;
+    readonly redundancyImprovementScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Status'
      */
     readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetCountryCode'
-     */
-    readonly targetCountryCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface ReshoringPlan extends $ObjectTypeDefinition {
     strictProps: ReshoringPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReshoringPlan';
-    description: 'A proposed or tracked plan to relocate or expand domestic manufacturing capacity in response to concentration or chokepoint risk.';
-    displayName: 'Reshoring Plan (Watatsuna 綿津綱)';
+    description: 'A proposed plan to relocate or diversify manufacturing capacity away from high-concentration chokepoint dependencies.';
+    displayName: 'Reshoring Plan';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +174,13 @@ export interface ReshoringPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concentrationRecords: $ObjectMetadata.Link<SectorConcentration, true>;
+      sectorConcentrationRecords: $ObjectMetadata.Link<SectorConcentration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,21 @@ export interface ReshoringPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DestinationCountryCode'
+       */
+      destinationCountryCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +219,12 @@ export interface ReshoringPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedCapacityGainUnits'
+       */
+      estimatedCapacityGainUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,33 +237,33 @@ export interface ReshoringPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlanName'
+       *   display name: 'OntologyVerificationState'
        */
-      planName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedCapacityUnits'
+       *   display name: 'PlanTitle'
        */
-      plannedCapacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      planTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskMitigationScore'
+       *   display name: 'RedundancyImprovementScore'
        */
-      riskMitigationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      redundancyImprovementScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Status'
        */
       status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetCountryCode'
-       */
-      targetCountryCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

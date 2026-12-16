@@ -18,32 +18,35 @@ import type {
 
 export namespace LogisticsCorridor {
   export type PropertyKeys =
-    | 'annualVolumeTonnes'
+    | 'annualThroughputTonnes'
     | 'averageTransitDays'
-    | 'chokepointDependencyRatio'
+    | 'canonicalTargetId'
     | 'corridorName'
+    | 'corridorType'
     | 'createdAt'
-    | 'destinationRegion'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originRegion'
+    | 'isStrategicChokepoint'
+    | 'lastAssessedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly chokepoints: Chokepoint.ObjectSet;
-    readonly plants: $SingleLinkAccessor<ManufacturingPlant>;
+    readonly chokepointsTransited: Chokepoint.ObjectSet;
+    readonly plantsServing: $SingleLinkAccessor<ManufacturingPlant>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualVolumeTonnes'
+     *   display name: 'AnnualThroughputTonnes'
      */
-    readonly annualVolumeTonnes: $PropType['integer'] | undefined;
+    readonly annualThroughputTonnes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +56,9 @@ export namespace LogisticsCorridor {
     /**
      *   property status: active
      *
-     *   display name: 'ChokepointDependencyRatio'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chokepointDependencyRatio: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +68,15 @@ export namespace LogisticsCorridor {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CorridorType'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly corridorType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
+     *   display name: 'CreatedAt'
      */
-    readonly destinationRegion: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +104,27 @@ export namespace LogisticsCorridor {
     /**
      *   property status: active
      *
-     *   display name: 'OriginRegion'
+     *   display name: 'IsStrategicChokepoint'
      */
-    readonly originRegion: $PropType['string'] | undefined;
+    readonly isStrategicChokepoint: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastAssessedAt'
+     */
+    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +167,8 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
     strictProps: LogisticsCorridor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LogisticsCorridor';
-    description: 'A physical trade or shipping route connecting manufacturing plants to downstream markets, tracked by chokepoint dependency and transit time.';
-    displayName: 'Logistics Corridor (Watari 渡り)';
+    description: 'A major maritime or overland trade route connecting manufacturing regions to consumption markets.';
+    displayName: 'Logistics Corridor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +176,14 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chokepoints: $ObjectMetadata.Link<Chokepoint, true>;
-      plants: $ObjectMetadata.Link<ManufacturingPlant, false>;
+      chokepointsTransited: $ObjectMetadata.Link<Chokepoint, true>;
+      plantsServing: $ObjectMetadata.Link<ManufacturingPlant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +192,9 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualVolumeTonnes'
+       *   display name: 'AnnualThroughputTonnes'
        */
-      annualVolumeTonnes: $PropertyDef<'integer', 'nullable', 'single'>;
+      annualThroughputTonnes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +204,9 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChokepointDependencyRatio'
+       *   display name: 'CanonicalTargetId'
        */
-      chokepointDependencyRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +216,15 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CorridorType'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      corridorType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DestinationRegion'
+       *   display name: 'CreatedAt'
        */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +252,27 @@ export interface LogisticsCorridor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginRegion'
+       *   display name: 'IsStrategicChokepoint'
        */
-      originRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      isStrategicChokepoint: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastAssessedAt'
+       */
+      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tatara under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objManufacturingPlant = defineObject({
   apiName: "ManufacturingPlant",
-  displayName: "Manufacturing Plant (Tatara 鑪)",
-  pluralDisplayName: "Manufacturing Plant (Tatara 鑪)s",
-  description: "A physical manufacturing facility tracked by geographic position, employment aggregate, floor area, and production capacity.",
+  displayName: "Manufacturing Plant",
+  pluralDisplayName: "Manufacturing Plants",
+  description: "A physical manufacturing facility tracked by geographic location, employment scale, floor area, and production capacity.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     facilityName: str(),
+    countryCode: str(),
     latitude: dbl(),
     longitude: dbl(),
-    countryCode: str(),
     headcountEstimate: int(),
-    floorAreaSquareMeters: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    floorAreaSquareMeters: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,49 +154,27 @@ export const objManufacturingPlant = defineObject({
 
 export const objLogisticsCorridor = defineObject({
   apiName: "LogisticsCorridor",
-  displayName: "Logistics Corridor (Watari 渡り)",
-  pluralDisplayName: "Logistics Corridor (Watari 渡り)s",
-  description: "A physical trade or shipping route connecting manufacturing plants to downstream markets, tracked by chokepoint dependency and transit time.",
+  displayName: "Logistics Corridor",
+  pluralDisplayName: "Logistics Corridors",
+  description: "A major maritime or overland trade route connecting manufacturing regions to consumption markets.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     corridorName: str(),
-    originRegion: str(),
-    destinationRegion: str(),
+    corridorType: str(),
+    annualThroughputTonnes: dbl(),
     averageTransitDays: int(),
-    chokepointDependencyRatio: dbl(),
-    annualVolumeTonnes: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSupplyLineage = defineObject({
-  apiName: "SupplyLineage",
-  displayName: "Supply Lineage (Kabuto 兜)",
-  pluralDisplayName: "Supply Lineage (Kabuto 兜)s",
-  description: "A directed supply relationship between a manufacturing plant and a downstream consumer or assembler, encoding who supplies whom.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    supplierPlantId: str(),
-    receiverNodeId: str(),
-    productCategory: str(),
-    annualSupplyVolume: int(),
-    substitutionReadiness: dbl(),
-    lastVerified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isStrategicChokepoint: bool(),
+    lastAssessedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,24 +182,26 @@ export const objSupplyLineage = defineObject({
 
 export const objChokepoint = defineObject({
   apiName: "Chokepoint",
-  displayName: "Chokepoint (Uchiwake 内訳)",
-  pluralDisplayName: "Chokepoint (Uchiwake 内訳)s",
-  description: "A geographic or infrastructural bottleneck whose failure would disrupt multiple supply lineages and logistics corridors.",
+  displayName: "Chokepoint",
+  pluralDisplayName: "Chokepoints",
+  description: "A geographic bottleneck whose disruption would significantly impact global supply chains.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     chokepointName: str(),
-    chokepointType: str(),
-    latitude: dbl(),
-    longitude: dbl(),
-    exportDependenceRatio: dbl(),
-    disruptionSeverityScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    exportDependencyRatio: dbl(),
+    disruptionRiskScore: dbl(),
+    hasAlternativeRoute: bool(),
+    lastFlaggedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,24 +209,54 @@ export const objChokepoint = defineObject({
 
 export const objSectorConcentration = defineObject({
   apiName: "SectorConcentration",
-  displayName: "Sector Concentration (Tsumugi 紡ぎ)",
-  pluralDisplayName: "Sector Concentration (Tsumugi 紡ぎ)s",
-  description: "Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration and redundancy exposure.",
+  displayName: "Sector Concentration",
+  pluralDisplayName: "Sector Concentrations",
+  description: "Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration risk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sectorCode: str(),
-    countryCode: str(),
-    hhiValue: dbl(),
+    sectorLabel: str(),
+    hhiScore: dbl(),
+    topCountryShare: dbl(),
     concentrationTier: str(),
-    reshoringFeasibility: dbl(),
-    lastVerified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSupplyLineage = defineObject({
+  apiName: "SupplyLineage",
+  displayName: "Supply Lineage",
+  pluralDisplayName: "Supply Lineages",
+  description: "A verified traceability chain linking a manufacturing plant to its upstream suppliers and downstream corridors.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    lineageChainId: str(),
+    verificationStatus: str(),
+    verificationDigest: str(),
+    lineageDepth: int(),
+    lastVerifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,24 +264,27 @@ export const objSectorConcentration = defineObject({
 
 export const objReshoringPlan = defineObject({
   apiName: "ReshoringPlan",
-  displayName: "Reshoring Plan (Watatsuna 綿津綱)",
-  pluralDisplayName: "Reshoring Plan (Watatsuna 綿津綱)s",
-  description: "A proposed or tracked plan to relocate or expand domestic manufacturing capacity in response to concentration or chokepoint risk.",
+  displayName: "Reshoring Plan",
+  pluralDisplayName: "Reshoring Plans",
+  description: "A proposed plan to relocate or diversify manufacturing capacity away from high-concentration chokepoint dependencies.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    planName: str(),
+    planTitle: str(),
     targetSectorCode: str(),
-    targetCountryCode: str(),
-    plannedCapacityUnits: int(),
+    destinationCountryCode: str(),
+    estimatedCapacityGainUnits: int(),
+    redundancyImprovementScore: dbl(),
     status: str(),
-    riskMitigationScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -235,41 +295,18 @@ export const linkPlantFeedsCorridor = defineLink({
   one: {
     object: objManufacturingPlant,
     metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
+      apiName: "corridorsServed",
+      displayName: "corridorsServed",
+      pluralDisplayName: "corridorsServed",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLogisticsCorridor,
     metadata: {
-      apiName: "plants",
-      displayName: "plants",
-      pluralDisplayName: "plants",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPlantSuppliesLineage = defineLink({
-  apiName: "plantSuppliesLineage",
-  one: {
-    object: objManufacturingPlant,
-    metadata: {
-      apiName: "supplyLineages",
-      displayName: "supplyLineages",
-      pluralDisplayName: "supplyLineages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSupplyLineage,
-    metadata: {
-      apiName: "supplierPlant",
-      displayName: "supplierPlant",
-      pluralDisplayName: "supplierPlant",
+      apiName: "plantsServing",
+      displayName: "plantsServing",
+      pluralDisplayName: "plantsServing",
       visibility: "NORMAL",
     },
   },
@@ -281,55 +318,78 @@ export const linkCorridorPassesChokepoint = defineLink({
   one: {
     object: objLogisticsCorridor,
     metadata: {
-      apiName: "chokepoints",
-      displayName: "chokepoints",
-      pluralDisplayName: "chokepoints",
+      apiName: "chokepointsTransited",
+      displayName: "chokepointsTransited",
+      pluralDisplayName: "chokepointsTransited",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objChokepoint,
     metadata: {
-      apiName: "corridors",
-      displayName: "corridors",
-      pluralDisplayName: "corridors",
+      apiName: "corridorsPassing",
+      displayName: "corridorsPassing",
+      pluralDisplayName: "corridorsPassing",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSectorConcentratedInCountry = defineLink({
-  apiName: "sectorConcentratedInCountry",
+export const linkPlantHasSupplyLineage = defineLink({
+  apiName: "plantHasSupplyLineage",
+  one: {
+    object: objManufacturingPlant,
+    metadata: {
+      apiName: "lineageRecords",
+      displayName: "lineageRecords",
+      pluralDisplayName: "lineageRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSupplyLineage,
+    metadata: {
+      apiName: "plant",
+      displayName: "plant",
+      pluralDisplayName: "plant",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSectorConcentrationCoversPlant = defineLink({
+  apiName: "sectorConcentrationCoversPlant",
   one: {
     object: objSectorConcentration,
     metadata: {
-      apiName: "plants",
-      displayName: "plants",
-      pluralDisplayName: "plants",
+      apiName: "plantsInSector",
+      displayName: "plantsInSector",
+      pluralDisplayName: "plantsInSector",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objManufacturingPlant,
     metadata: {
-      apiName: "concentrationRecords",
-      displayName: "concentrationRecords",
-      pluralDisplayName: "concentrationRecords",
+      apiName: "sectorConcentration",
+      displayName: "sectorConcentration",
+      pluralDisplayName: "sectorConcentration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReshoringPlanAddressesConcentration = defineLink({
-  apiName: "reshoringPlanAddressesConcentration",
+export const linkReshoringPlanTargetsSector = defineLink({
+  apiName: "reshoringPlanTargetsSector",
   one: {
     object: objReshoringPlan,
     metadata: {
-      apiName: "concentrationRecords",
-      displayName: "concentrationRecords",
-      pluralDisplayName: "concentrationRecords",
+      apiName: "sectorConcentrationRecords",
+      displayName: "sectorConcentrationRecords",
+      pluralDisplayName: "sectorConcentrationRecords",
       visibility: "NORMAL",
     },
   },
@@ -345,17 +405,63 @@ export const linkReshoringPlanAddressesConcentration = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tataraManufacturingPlantGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tataraManufacturingPlantGraphGovernedRecords",
+      displayName: "tataraManufacturingPlantGraphGovernedRecords",
+      pluralDisplayName: "tataraManufacturingPlantGraphGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objManufacturingPlant,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tataraManufacturingPlantGraphToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tataraManufacturingPlantGraphDomainItems",
+      displayName: "tataraManufacturingPlantGraphDomainItems",
+      pluralDisplayName: "tataraManufacturingPlantGraphDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objManufacturingPlant,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterPlantFacility = defineCreateObjectAction({
   objectType: objManufacturingPlant,
   apiName: "register-plant-facility",
   displayName: "Register Plant Facility",
-  description: "Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.",
+  description: "Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     facilityName: reqStr(),
+    countryCode: reqStr(),
     latitude: reqDbl(),
-    longitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,13 +474,13 @@ export const actionComputeSectorHhi = defineCreateObjectAction({
   objectType: objSectorConcentration,
   apiName: "compute-sector-hhi",
   displayName: "Compute Sector HHI",
-  description: "Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.",
+  description: "Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sectorCode: reqStr(),
-    countryCode: reqStr(),
-    hhiValue: reqDbl(),
+    sectorLabel: reqStr(),
+    hhiScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -387,32 +493,13 @@ export const actionFlagChokepointDependency = defineCreateObjectAction({
   objectType: objChokepoint,
   apiName: "flag-chokepoint-dependency",
   displayName: "Flag Chokepoint Dependency",
-  description: "Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.",
+  description: "Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     chokepointName: reqStr(),
-    chokepointType: reqStr(),
-    latitude: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProposeReshoringPlan = defineCreateObjectAction({
-  objectType: objReshoringPlan,
-  apiName: "propose-reshoring-plan",
-  displayName: "Propose Reshoring Plan",
-  description: "Create a new reshoring plan targeting a specific sector-country concentration risk, with planned capacity and risk mitigation scoring.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    planName: reqStr(),
-    targetSectorCode: reqStr(),
-    targetCountryCode: reqStr(),
+    exportDependencyRatio: reqDbl(),
+    disruptionRiskScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -425,13 +512,32 @@ export const actionVerifySupplyLineage = defineCreateObjectAction({
   objectType: objSupplyLineage,
   apiName: "verify-supply-lineage",
   displayName: "Verify Supply Lineage",
-  description: "Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.",
+  description: "Run verification checks on a supply lineage chain and update its verification status and digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    supplierPlantId: reqStr(),
-    receiverNodeId: reqStr(),
-    productCategory: reqStr(),
+    lineageChainId: reqStr(),
+    verificationStatus: reqStr(),
+    verificationDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionProposeReshoringPlan = defineCreateObjectAction({
+  objectType: objReshoringPlan,
+  apiName: "propose-reshoring-plan",
+  displayName: "Propose Reshoring Plan",
+  description: "Generate and submit a reshoring plan targeting a high-concentration sector with projected redundancy improvement.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    planTitle: reqStr(),
+    targetSectorCode: reqStr(),
+    destinationCountryCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

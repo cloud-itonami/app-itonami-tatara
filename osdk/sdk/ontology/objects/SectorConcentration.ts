@@ -18,22 +18,25 @@ import type {
 
 export namespace SectorConcentration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'concentrationTier'
-    | 'countryCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hhiValue'
-    | 'lastVerified'
-    | 'reshoringFeasibility'
+    | 'hhiScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sectorCode'
+    | 'sectorLabel'
+    | 'topCountryShare'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly plants: ManufacturingPlant.ObjectSet;
+    readonly plantsInSector: ManufacturingPlant.ObjectSet;
     readonly reshoringPlans: $SingleLinkAccessor<ReshoringPlan>;
   }
 
@@ -41,15 +44,21 @@ export namespace SectorConcentration {
     /**
      *   property status: active
      *
-     *   display name: 'ConcentrationTier'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concentrationTier: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CountryCode'
+     *   display name: 'ComputedAt'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly computedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConcentrationTier'
+     */
+    readonly concentrationTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +92,39 @@ export namespace SectorConcentration {
     /**
      *   property status: active
      *
-     *   display name: 'HhiValue'
+     *   display name: 'HhiScore'
      */
-    readonly hhiValue: $PropType['double'] | undefined;
+    readonly hhiScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastVerified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReshoringFeasibility'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reshoringFeasibility: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SectorCode'
      */
     readonly sectorCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectorLabel'
+     */
+    readonly sectorLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopCountryShare'
+     */
+    readonly topCountryShare: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +167,8 @@ export interface SectorConcentration extends $ObjectTypeDefinition {
     strictProps: SectorConcentration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SectorConcentration';
-    description: 'Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration and redundancy exposure.';
-    displayName: 'Sector Concentration (Tsumugi 紡ぎ)';
+    description: 'Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration risk.';
+    displayName: 'Sector Concentration';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,13 +176,13 @@ export interface SectorConcentration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      plants: $ObjectMetadata.Link<ManufacturingPlant, true>;
+      plantsInSector: $ObjectMetadata.Link<ManufacturingPlant, true>;
       reshoringPlans: $ObjectMetadata.Link<ReshoringPlan, false>;
     };
     pluralDisplayName: '';
@@ -171,15 +192,21 @@ export interface SectorConcentration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConcentrationTier'
+       *   display name: 'CanonicalTargetId'
        */
-      concentrationTier: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CountryCode'
+       *   display name: 'ComputedAt'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConcentrationTier'
+       */
+      concentrationTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +240,39 @@ export interface SectorConcentration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HhiValue'
+       *   display name: 'HhiScore'
        */
-      hhiValue: $PropertyDef<'double', 'nullable', 'single'>;
+      hhiScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReshoringFeasibility'
+       *   display name: 'RepositoryAnchorId'
        */
-      reshoringFeasibility: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SectorCode'
        */
       sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectorLabel'
+       */
+      sectorLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopCountryShare'
+       */
+      topCountryShare: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
