@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeSectorHhi {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    concentrationTier: {
-      displayName: 'ConcentrationTier';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    countryCode: {
-      displayName: 'CountryCode';
+    computedAt: {
+      displayName: 'ComputedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    concentrationTier: {
+      displayName: 'ConcentrationTier';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,29 +59,41 @@ export namespace computeSectorHhi {
       nullable: false;
       type: 'string';
     };
-    hhiValue: {
-      displayName: 'HhiValue';
+    hhiScore: {
+      displayName: 'HhiScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    lastVerified: {
-      displayName: 'LastVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    reshoringFeasibility: {
-      displayName: 'ReshoringFeasibility';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     sectorCode: {
       displayName: 'SectorCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    sectorLabel: {
+      displayName: 'SectorLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    topCountryShare: {
+      displayName: 'TopCountryShare';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,14 @@ export namespace computeSectorHhi {
   };
 
   /**
-   * Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.
+   * Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.
    */
   export interface Params {
-    readonly concentrationTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly countryCode: ActionParam.PrimitiveType<'string'>;
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly concentrationTier?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +129,17 @@ export namespace computeSectorHhi {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hhiValue: ActionParam.PrimitiveType<'double'>;
+    readonly hhiScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly lastVerified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reshoringFeasibility?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sectorCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly sectorLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly topCountryShare?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace computeSectorHhi {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.
+     * Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeSectorHhi.Params,
@@ -140,30 +164,33 @@ export namespace computeSectorHhi {
 }
 
 /**
- * Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.
+ * Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"string">} [concentrationTier]
- * @param {ActionParam.PrimitiveType<"string">} countryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} hhiValue
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerified]
- * @param {ActionParam.PrimitiveType<"double">} [reshoringFeasibility]
+ * @param {ActionParam.PrimitiveType<"double">} hhiScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sectorCode
+ * @param {ActionParam.PrimitiveType<"string">} sectorLabel
+ * @param {ActionParam.PrimitiveType<"double">} [topCountryShare]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeSectorHhi extends ActionDefinition<computeSectorHhi.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeSectorHhi';
-    description: 'Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.';
+    description: 'Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.';
     displayName: 'Compute Sector HHI';
     modifiedEntities: {
       SectorConcentration: {

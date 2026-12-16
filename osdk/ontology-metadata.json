@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-sector-hhi": {
       "apiName": "compute-sector-hhi",
-      "description": "Recalculate the Herfindahl-Hirschman Index for a given sector-country pair based on current plant capacity distribution.",
+      "description": "Recompute the Herfindahl-Hirschman Index for a given ISIC sector based on current plant distribution data.",
       "displayName": "Compute Sector HHI",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "concentrationTier": {
           "dataType": {
             "type": "string"
@@ -18,15 +36,6 @@
           "description": "",
           "displayName": "ConcentrationTier",
           "required": false,
-          "typeClasses": []
-        },
-        "countryCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CountryCode",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,30 +127,30 @@
             }
           }
         },
-        "hhiValue": {
+        "hhiScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "HhiValue",
+          "displayName": "HhiScore",
           "required": true,
           "typeClasses": []
         },
-        "lastVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "reshoringFeasibility": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReshoringFeasibility",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -152,6 +161,24 @@
           "description": "",
           "displayName": "SectorCode",
           "required": true,
+          "typeClasses": []
+        },
+        "sectorLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectorLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "topCountryShare": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TopCountryShare",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "flag-chokepoint-dependency": {
       "apiName": "flag-chokepoint-dependency",
-      "description": "Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.",
+      "description": "Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.",
       "displayName": "Flag Chokepoint Dependency",
       "operations": [
         {
@@ -187,21 +214,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chokepointName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ChokepointName",
-          "required": true,
-          "typeClasses": []
-        },
-        "chokepointType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChokepointType",
           "required": true,
           "typeClasses": []
         },
@@ -214,13 +241,13 @@
           "required": true,
           "typeClasses": []
         },
-        "disruptionSeverityScore": {
+        "disruptionRiskScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "DisruptionSeverityScore",
-          "required": false,
+          "displayName": "DisruptionRiskScore",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -268,13 +295,13 @@
             }
           }
         },
-        "exportDependenceRatio": {
+        "exportDependencyRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ExportDependenceRatio",
-          "required": false,
+          "displayName": "ExportDependencyRatio",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -312,21 +339,39 @@
             }
           }
         },
-        "latitude": {
+        "hasAlternativeRoute": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "Latitude",
-          "required": true,
+          "displayName": "HasAlternativeRoute",
+          "required": false,
           "typeClasses": []
         },
-        "longitude": {
+        "lastFlaggedAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Longitude",
+          "displayName": "LastFlaggedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "propose-reshoring-plan": {
       "apiName": "propose-reshoring-plan",
-      "description": "Create a new reshoring plan targeting a specific sector-country concentration risk, with planned capacity and risk mitigation scoring.",
+      "description": "Generate and submit a reshoring plan targeting a high-concentration sector with projected redundancy improvement.",
       "displayName": "Propose Reshoring Plan",
       "operations": [
         {
@@ -363,12 +408,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "destinationCountryCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationCountryCode",
           "required": true,
           "typeClasses": []
         },
@@ -388,6 +451,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedCapacityGainUnits": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedCapacityGainUnits",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -452,30 +524,39 @@
             }
           }
         },
-        "planName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanName",
-          "required": true,
-          "typeClasses": []
-        },
-        "plannedCapacityUnits": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PlannedCapacityUnits",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "riskMitigationScore": {
+        "planTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "redundancyImprovementScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RiskMitigationScore",
+          "displayName": "RedundancyImprovementScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -486,15 +567,6 @@
           "description": "",
           "displayName": "Status",
           "required": false,
-          "typeClasses": []
-        },
-        "targetCountryCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetCountryCode",
-          "required": true,
           "typeClasses": []
         },
         "targetSectorCode": {
@@ -530,7 +602,7 @@
     },
     "register-plant-facility": {
       "apiName": "register-plant-facility",
-      "description": "Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.",
+      "description": "Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.",
       "displayName": "Register Plant Facility",
       "operations": [
         {
@@ -539,13 +611,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "countryCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CountryCode",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -613,7 +694,7 @@
         },
         "floorAreaSquareMeters": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "FloorAreaSquareMeters",
@@ -679,7 +760,25 @@
           },
           "description": "",
           "displayName": "Longitude",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +805,7 @@
     },
     "verify-supply-lineage": {
       "apiName": "verify-supply-lineage",
-      "description": "Re-validate a supply lineage record by confirming supplier plant identity, product category alignment, and updating the substitution readiness score.",
+      "description": "Run verification checks on a supply lineage chain and update its verification status and digest.",
       "displayName": "Verify Supply Lineage",
       "operations": [
         {
@@ -715,12 +814,12 @@
         }
       ],
       "parameters": {
-        "annualSupplyVolume": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AnnualSupplyVolume",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -813,49 +912,49 @@
             }
           }
         },
-        "lastVerified": {
+        "lastVerifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastVerified",
+          "displayName": "LastVerifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "productCategory": {
+        "lineageChainId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProductCategory",
+          "displayName": "LineageChainId",
           "required": true,
           "typeClasses": []
         },
-        "receiverNodeId": {
+        "lineageDepth": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ReceiverNodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "substitutionReadiness": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SubstitutionReadiness",
+          "displayName": "LineageDepth",
           "required": false,
           "typeClasses": []
         },
-        "supplierPlantId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplierPlantId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -875,6 +974,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationStatus",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-supply-lineage",
@@ -883,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tatara under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Chokepoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,9 +1111,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
+          "apiName": "corridorsPassing",
           "cardinality": "ONE",
-          "displayName": "corridors",
+          "displayName": "corridorsPassing",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.LogisticsCorridor.corridor-passes-chokepoint.Chokepoint",
           "objectTypeApiName": "LogisticsCorridor",
@@ -1015,8 +1124,8 @@
         "aliases": [],
         "apiName": "Chokepoint",
         "datasources": [],
-        "description": "A geographic or infrastructural bottleneck whose failure would disrupt multiple supply lineages and logistics corridors.",
-        "displayName": "Chokepoint (Uchiwake 内訳)",
+        "description": "A geographic bottleneck whose disruption would significantly impact global supply chains.",
+        "displayName": "Chokepoint",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1025,24 +1134,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chokepointName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChokepointName",
-            "rid": "ri.Chokepoint.chokepointName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Chokepoint.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chokepointType": {
+          "chokepointName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChokepointType",
-            "rid": "ri.Chokepoint.chokepointType",
+            "displayName": "ChokepointName",
+            "rid": "ri.Chokepoint.chokepointName",
             "status": {
               "type": "active"
             },
@@ -1061,12 +1170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disruptionSeverityScore": {
+          "disruptionRiskScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "DisruptionSeverityScore",
-            "rid": "ri.Chokepoint.disruptionSeverityScore",
+            "displayName": "DisruptionRiskScore",
+            "rid": "ri.Chokepoint.disruptionRiskScore",
             "status": {
               "type": "active"
             },
@@ -1109,12 +1218,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exportDependenceRatio": {
+          "exportDependencyRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ExportDependenceRatio",
-            "rid": "ri.Chokepoint.exportDependenceRatio",
+            "displayName": "ExportDependencyRatio",
+            "rid": "ri.Chokepoint.exportDependencyRatio",
             "status": {
               "type": "active"
             },
@@ -1133,24 +1242,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latitude": {
+          "hasAlternativeRoute": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "Latitude",
-            "rid": "ri.Chokepoint.latitude",
+            "displayName": "HasAlternativeRoute",
+            "rid": "ri.Chokepoint.hasAlternativeRoute",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "longitude": {
+          "lastFlaggedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "Longitude",
-            "rid": "ri.Chokepoint.longitude",
+            "displayName": "LastFlaggedAt",
+            "rid": "ri.Chokepoint.lastFlaggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Chokepoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Chokepoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1191,7 +1324,7 @@
     "LogisticsCorridor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,18 +1333,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "plants",
+          "apiName": "plantsServing",
           "cardinality": "ONE",
-          "displayName": "plants",
+          "displayName": "plantsServing",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ManufacturingPlant.plant-feeds-corridor.LogisticsCorridor",
           "objectTypeApiName": "ManufacturingPlant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "chokepoints",
+          "apiName": "chokepointsTransited",
           "cardinality": "MANY",
-          "displayName": "chokepoints",
+          "displayName": "chokepointsTransited",
           "linkTypeRid": "ri.LogisticsCorridor.corridor-passes-chokepoint.Chokepoint",
           "objectTypeApiName": "Chokepoint",
           "status": "ACTIVE"
@@ -1221,8 +1354,8 @@
         "aliases": [],
         "apiName": "LogisticsCorridor",
         "datasources": [],
-        "description": "A physical trade or shipping route connecting manufacturing plants to downstream markets, tracked by chokepoint dependency and transit time.",
-        "displayName": "Logistics Corridor (Watari 渡り)",
+        "description": "A major maritime or overland trade route connecting manufacturing regions to consumption markets.",
+        "displayName": "Logistics Corridor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1231,12 +1364,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "annualVolumeTonnes": {
+          "annualThroughputTonnes": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "AnnualVolumeTonnes",
-            "rid": "ri.LogisticsCorridor.annualVolumeTonnes",
+            "displayName": "AnnualThroughputTonnes",
+            "rid": "ri.LogisticsCorridor.annualThroughputTonnes",
             "status": {
               "type": "active"
             },
@@ -1255,12 +1388,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chokepointDependencyRatio": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ChokepointDependencyRatio",
-            "rid": "ri.LogisticsCorridor.chokepointDependencyRatio",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LogisticsCorridor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1279,24 +1412,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "corridorType": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.LogisticsCorridor.createdAt",
+            "displayName": "CorridorType",
+            "rid": "ri.LogisticsCorridor.corridorType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationRegion": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DestinationRegion",
-            "rid": "ri.LogisticsCorridor.destinationRegion",
+            "displayName": "CreatedAt",
+            "rid": "ri.LogisticsCorridor.createdAt",
             "status": {
               "type": "active"
             },
@@ -1351,12 +1484,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originRegion": {
+          "isStrategicChokepoint": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStrategicChokepoint",
+            "rid": "ri.LogisticsCorridor.isStrategicChokepoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastAssessedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAssessedAt",
+            "rid": "ri.LogisticsCorridor.lastAssessedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginRegion",
-            "rid": "ri.LogisticsCorridor.originRegion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LogisticsCorridor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LogisticsCorridor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1397,7 +1566,7 @@
     "ManufacturingPlant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1406,28 +1575,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "corridors",
+          "apiName": "corridorsServed",
           "cardinality": "MANY",
-          "displayName": "corridors",
+          "displayName": "corridorsServed",
           "linkTypeRid": "ri.ManufacturingPlant.plant-feeds-corridor.LogisticsCorridor",
           "objectTypeApiName": "LogisticsCorridor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "supplyLineages",
+          "apiName": "lineageRecords",
           "cardinality": "MANY",
-          "displayName": "supplyLineages",
-          "linkTypeRid": "ri.ManufacturingPlant.plant-supplies-lineage.SupplyLineage",
+          "displayName": "lineageRecords",
+          "linkTypeRid": "ri.ManufacturingPlant.plant-has-supply-lineage.SupplyLineage",
           "objectTypeApiName": "SupplyLineage",
           "status": "ACTIVE"
         },
         {
-          "apiName": "concentrationRecords",
+          "apiName": "sectorConcentration",
           "cardinality": "ONE",
-          "displayName": "concentrationRecords",
+          "displayName": "sectorConcentration",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SectorConcentration.sector-concentrated-in-country.ManufacturingPlant",
+          "linkTypeRid": "ri.SectorConcentration.sector-concentration-covers-plant.ManufacturingPlant",
           "objectTypeApiName": "SectorConcentration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatara-manufacturing-plant-graph-to-repository-anchor.ManufacturingPlant",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatara-manufacturing-plant-graph-to-canonical-parent.ManufacturingPlant",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1435,8 +1622,8 @@
         "aliases": [],
         "apiName": "ManufacturingPlant",
         "datasources": [],
-        "description": "A physical manufacturing facility tracked by geographic position, employment aggregate, floor area, and production capacity.",
-        "displayName": "Manufacturing Plant (Tatara 鑪)",
+        "description": "A physical manufacturing facility tracked by geographic location, employment scale, floor area, and production capacity.",
+        "displayName": "Manufacturing Plant",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1445,6 +1632,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ManufacturingPlant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "countryCode": {
             "dataType": {
               "type": "string"
@@ -1519,7 +1718,7 @@
           },
           "floorAreaSquareMeters": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "FloorAreaSquareMeters",
             "rid": "ri.ManufacturingPlant.floorAreaSquareMeters",
@@ -1577,6 +1776,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ManufacturingPlant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ManufacturingPlant.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1611,7 +1834,7 @@
     "ReshoringPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1620,10 +1843,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "concentrationRecords",
+          "apiName": "sectorConcentrationRecords",
           "cardinality": "MANY",
-          "displayName": "concentrationRecords",
-          "linkTypeRid": "ri.ReshoringPlan.reshoring-plan-addresses-concentration.SectorConcentration",
+          "displayName": "sectorConcentrationRecords",
+          "linkTypeRid": "ri.ReshoringPlan.reshoring-plan-targets-sector.SectorConcentration",
           "objectTypeApiName": "SectorConcentration",
           "status": "ACTIVE"
         }
@@ -1632,8 +1855,8 @@
         "aliases": [],
         "apiName": "ReshoringPlan",
         "datasources": [],
-        "description": "A proposed or tracked plan to relocate or expand domestic manufacturing capacity in response to concentration or chokepoint risk.",
-        "displayName": "Reshoring Plan (Watatsuna 綿津綱)",
+        "description": "A proposed plan to relocate or diversify manufacturing capacity away from high-concentration chokepoint dependencies.",
+        "displayName": "Reshoring Plan",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1642,12 +1865,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReshoringPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ReshoringPlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationCountryCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationCountryCode",
+            "rid": "ri.ReshoringPlan.destinationCountryCode",
             "status": {
               "type": "active"
             },
@@ -1678,6 +1925,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedCapacityGainUnits": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedCapacityGainUnits",
+            "rid": "ri.ReshoringPlan.estimatedCapacityGainUnits",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1702,36 +1961,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanName",
-            "rid": "ri.ReshoringPlan.planName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReshoringPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedCapacityUnits": {
+          "planTitle": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PlannedCapacityUnits",
-            "rid": "ri.ReshoringPlan.plannedCapacityUnits",
+            "displayName": "PlanTitle",
+            "rid": "ri.ReshoringPlan.planTitle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskMitigationScore": {
+          "redundancyImprovementScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RiskMitigationScore",
-            "rid": "ri.ReshoringPlan.riskMitigationScore",
+            "displayName": "RedundancyImprovementScore",
+            "rid": "ri.ReshoringPlan.redundancyImprovementScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReshoringPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1744,18 +2015,6 @@
             },
             "displayName": "Status",
             "rid": "ri.ReshoringPlan.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetCountryCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetCountryCode",
-            "rid": "ri.ReshoringPlan.targetCountryCode",
             "status": {
               "type": "active"
             },
@@ -1808,7 +2067,7 @@
     "SectorConcentration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1817,10 +2076,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "plants",
+          "apiName": "plantsInSector",
           "cardinality": "MANY",
-          "displayName": "plants",
-          "linkTypeRid": "ri.SectorConcentration.sector-concentrated-in-country.ManufacturingPlant",
+          "displayName": "plantsInSector",
+          "linkTypeRid": "ri.SectorConcentration.sector-concentration-covers-plant.ManufacturingPlant",
           "objectTypeApiName": "ManufacturingPlant",
           "status": "ACTIVE"
         },
@@ -1829,7 +2088,7 @@
           "cardinality": "ONE",
           "displayName": "reshoringPlans",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReshoringPlan.reshoring-plan-addresses-concentration.SectorConcentration",
+          "linkTypeRid": "ri.ReshoringPlan.reshoring-plan-targets-sector.SectorConcentration",
           "objectTypeApiName": "ReshoringPlan",
           "status": "ACTIVE"
         }
@@ -1838,8 +2097,8 @@
         "aliases": [],
         "apiName": "SectorConcentration",
         "datasources": [],
-        "description": "Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration and redundancy exposure.",
-        "displayName": "Sector Concentration (Tsumugi 紡ぎ)",
+        "description": "Per-sector country-level Herfindahl-Hirschman Index (HHI) measuring manufacturing concentration risk.",
+        "displayName": "Sector Concentration",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1848,24 +2107,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "concentrationTier": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConcentrationTier",
-            "rid": "ri.SectorConcentration.concentrationTier",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SectorConcentration.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "countryCode": {
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.SectorConcentration.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "concentrationTier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CountryCode",
-            "rid": "ri.SectorConcentration.countryCode",
+            "displayName": "ConcentrationTier",
+            "rid": "ri.SectorConcentration.concentrationTier",
             "status": {
               "type": "active"
             },
@@ -1932,36 +2203,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hhiValue": {
+          "hhiScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "HhiValue",
-            "rid": "ri.SectorConcentration.hhiValue",
+            "displayName": "HhiScore",
+            "rid": "ri.SectorConcentration.hhiScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastVerified",
-            "rid": "ri.SectorConcentration.lastVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SectorConcentration.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reshoringFeasibility": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ReshoringFeasibility",
-            "rid": "ri.SectorConcentration.reshoringFeasibility",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SectorConcentration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,6 +2245,30 @@
             },
             "displayName": "SectorCode",
             "rid": "ri.SectorConcentration.sectorCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorLabel",
+            "rid": "ri.SectorConcentration.sectorLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topCountryShare": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TopCountryShare",
+            "rid": "ri.SectorConcentration.topCountryShare",
             "status": {
               "type": "active"
             },
@@ -2014,7 +2309,7 @@
     "SupplyLineage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2023,11 +2318,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "supplierPlant",
+          "apiName": "plant",
           "cardinality": "ONE",
-          "displayName": "supplierPlant",
+          "displayName": "plant",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ManufacturingPlant.plant-supplies-lineage.SupplyLineage",
+          "linkTypeRid": "ri.ManufacturingPlant.plant-has-supply-lineage.SupplyLineage",
           "objectTypeApiName": "ManufacturingPlant",
           "status": "ACTIVE"
         }
@@ -2036,8 +2331,8 @@
         "aliases": [],
         "apiName": "SupplyLineage",
         "datasources": [],
-        "description": "A directed supply relationship between a manufacturing plant and a downstream consumer or assembler, encoding who supplies whom.",
-        "displayName": "Supply Lineage (Kabuto 兜)",
+        "description": "A verified traceability chain linking a manufacturing plant to its upstream suppliers and downstream corridors.",
+        "displayName": "Supply Lineage",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2046,12 +2341,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "annualSupplyVolume": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AnnualSupplyVolume",
-            "rid": "ri.SupplyLineage.annualSupplyVolume",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyLineage.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2118,60 +2413,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerified": {
+          "lastVerifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastVerified",
-            "rid": "ri.SupplyLineage.lastVerified",
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.SupplyLineage.lastVerifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productCategory": {
+          "lineageChainId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductCategory",
-            "rid": "ri.SupplyLineage.productCategory",
+            "displayName": "LineageChainId",
+            "rid": "ri.SupplyLineage.lineageChainId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiverNodeId": {
+          "lineageDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LineageDepth",
+            "rid": "ri.SupplyLineage.lineageDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiverNodeId",
-            "rid": "ri.SupplyLineage.receiverNodeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyLineage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "substitutionReadiness": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SubstitutionReadiness",
-            "rid": "ri.SupplyLineage.substitutionReadiness",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "supplierPlantId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupplierPlantId",
-            "rid": "ri.SupplyLineage.supplierPlantId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyLineage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2201,6 +2496,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationDigest",
+            "rid": "ri.SupplyLineage.verificationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationStatus",
+            "rid": "ri.SupplyLineage.verificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SupplyLineage",
@@ -2208,54 +2527,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tataraManufacturingPlantGraphGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tataraManufacturingPlantGraphGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatara-manufacturing-plant-graph-to-repository-anchor.ManufacturingPlant",
+          "objectTypeApiName": "ManufacturingPlant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tataraManufacturingPlantGraphDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tataraManufacturingPlantGraphDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatara-manufacturing-plant-graph-to-canonical-parent.ManufacturingPlant",
+          "objectTypeApiName": "ManufacturingPlant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTatara",
-    "description": "Geographic knowledge graph of world manufacturing plants, their scale, supply corridors, and chokepoint dependencies — a resilience map, never a target-list.",
+    "description": "Geographic knowledge graph of world manufacturing plants, logistics corridors, chokepoints, and supply lineages with concentration analysis and reshoring resilience routing.",
     "displayName": "Tatara 鑪 — Manufacturing Plant & Logistics KG",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tatara-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

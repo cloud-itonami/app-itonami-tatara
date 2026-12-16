@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LogisticsCorridor } from './LogisticsCorridor.js';
 import type { SupplyLineage } from './SupplyLineage.js';
 import type { SectorConcentration } from './SectorConcentration.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +21,7 @@ import type {
 
 export namespace ManufacturingPlant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'countryCode'
     | 'createdAt'
     | 'egressPermitted'
@@ -30,16 +33,26 @@ export namespace ManufacturingPlant {
     | 'headcountEstimate'
     | 'latitude'
     | 'longitude'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly concentrationRecords: $SingleLinkAccessor<SectorConcentration>;
-    readonly corridors: LogisticsCorridor.ObjectSet;
-    readonly supplyLineages: SupplyLineage.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly corridorsServed: LogisticsCorridor.ObjectSet;
+    readonly lineageRecords: SupplyLineage.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sectorConcentration: $SingleLinkAccessor<SectorConcentration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,7 +94,7 @@ export namespace ManufacturingPlant {
      *
      *   display name: 'FloorAreaSquareMeters'
      */
-    readonly floorAreaSquareMeters: $PropType['integer'] | undefined;
+    readonly floorAreaSquareMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -106,6 +119,18 @@ export namespace ManufacturingPlant {
      *   display name: 'Longitude'
      */
     readonly longitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +173,8 @@ export interface ManufacturingPlant extends $ObjectTypeDefinition {
     strictProps: ManufacturingPlant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ManufacturingPlant';
-    description: 'A physical manufacturing facility tracked by geographic position, employment aggregate, floor area, and production capacity.';
-    displayName: 'Manufacturing Plant (Tatara 鑪)';
+    description: 'A physical manufacturing facility tracked by geographic location, employment scale, floor area, and production capacity.';
+    displayName: 'Manufacturing Plant';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +182,28 @@ export interface ManufacturingPlant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concentrationRecords: $ObjectMetadata.Link<SectorConcentration, false>;
-      corridors: $ObjectMetadata.Link<LogisticsCorridor, true>;
-      supplyLineages: $ObjectMetadata.Link<SupplyLineage, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      corridorsServed: $ObjectMetadata.Link<LogisticsCorridor, true>;
+      lineageRecords: $ObjectMetadata.Link<SupplyLineage, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sectorConcentration: $ObjectMetadata.Link<SectorConcentration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,7 +245,7 @@ export interface ManufacturingPlant extends $ObjectTypeDefinition {
        *
        *   display name: 'FloorAreaSquareMeters'
        */
-      floorAreaSquareMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      floorAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,6 +270,18 @@ export interface ManufacturingPlant extends $ObjectTypeDefinition {
        *   display name: 'Longitude'
        */
       longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

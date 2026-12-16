@@ -17,31 +17,33 @@ import type {
 
 export namespace SupplyLineage {
   export type PropertyKeys =
-    | 'annualSupplyVolume'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastVerified'
-    | 'productCategory'
-    | 'receiverNodeId'
-    | 'substitutionReadiness'
-    | 'supplierPlantId'
+    | 'lastVerifiedAt'
+    | 'lineageChainId'
+    | 'lineageDepth'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationDigest'
+    | 'verificationStatus';
 
   export interface Links {
-    readonly supplierPlant: $SingleLinkAccessor<ManufacturingPlant>;
+    readonly plant: $SingleLinkAccessor<ManufacturingPlant>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualSupplyVolume'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualSupplyVolume: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +77,33 @@ export namespace SupplyLineage {
     /**
      *   property status: active
      *
-     *   display name: 'LastVerified'
+     *   display name: 'LastVerifiedAt'
      */
-    readonly lastVerified: $PropType['timestamp'] | undefined;
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductCategory'
+     *   display name: 'LineageChainId'
      */
-    readonly productCategory: $PropType['string'] | undefined;
+    readonly lineageChainId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiverNodeId'
+     *   display name: 'LineageDepth'
      */
-    readonly receiverNodeId: $PropType['string'] | undefined;
+    readonly lineageDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubstitutionReadiness'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly substitutionReadiness: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierPlantId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplierPlantId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +116,18 @@ export namespace SupplyLineage {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationDigest'
+     */
+    readonly verificationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,8 +158,8 @@ export interface SupplyLineage extends $ObjectTypeDefinition {
     strictProps: SupplyLineage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplyLineage';
-    description: 'A directed supply relationship between a manufacturing plant and a downstream consumer or assembler, encoding who supplies whom.';
-    displayName: 'Supply Lineage (Kabuto 兜)';
+    description: 'A verified traceability chain linking a manufacturing plant to its upstream suppliers and downstream corridors.';
+    displayName: 'Supply Lineage';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface SupplyLineage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supplierPlant: $ObjectMetadata.Link<ManufacturingPlant, false>;
+      plant: $ObjectMetadata.Link<ManufacturingPlant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface SupplyLineage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualSupplyVolume'
+       *   display name: 'CanonicalTargetId'
        */
-      annualSupplyVolume: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +218,33 @@ export interface SupplyLineage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastVerified'
+       *   display name: 'LastVerifiedAt'
        */
-      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductCategory'
+       *   display name: 'LineageChainId'
        */
-      productCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      lineageChainId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiverNodeId'
+       *   display name: 'LineageDepth'
        */
-      receiverNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      lineageDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubstitutionReadiness'
+       *   display name: 'OntologyVerificationState'
        */
-      substitutionReadiness: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierPlantId'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplierPlantId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +257,18 @@ export interface SupplyLineage extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationDigest'
+       */
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SupplyLineage';
     status: 'ACTIVE';

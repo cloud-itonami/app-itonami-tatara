@@ -17,25 +17,33 @@ import type {
 
 export namespace Chokepoint {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chokepointName'
-    | 'chokepointType'
     | 'createdAt'
-    | 'disruptionSeverityScore'
+    | 'disruptionRiskScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'exportDependenceRatio'
+    | 'exportDependencyRatio'
     | 'governanceStatus'
-    | 'latitude'
-    | 'longitude'
+    | 'hasAlternativeRoute'
+    | 'lastFlaggedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly corridors: $SingleLinkAccessor<LogisticsCorridor>;
+    readonly corridorsPassing: $SingleLinkAccessor<LogisticsCorridor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +53,15 @@ export namespace Chokepoint {
     /**
      *   property status: active
      *
-     *   display name: 'ChokepointType'
-     */
-    readonly chokepointType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisruptionSeverityScore'
+     *   display name: 'DisruptionRiskScore'
      */
-    readonly disruptionSeverityScore: $PropType['double'] | undefined;
+    readonly disruptionRiskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +83,9 @@ export namespace Chokepoint {
     /**
      *   property status: active
      *
-     *   display name: 'ExportDependenceRatio'
+     *   display name: 'ExportDependencyRatio'
      */
-    readonly exportDependenceRatio: $PropType['double'] | undefined;
+    readonly exportDependencyRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +95,27 @@ export namespace Chokepoint {
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'HasAlternativeRoute'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly hasAlternativeRoute: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'LastFlaggedAt'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly lastFlaggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface Chokepoint extends $ObjectTypeDefinition {
     strictProps: Chokepoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Chokepoint';
-    description: 'A geographic or infrastructural bottleneck whose failure would disrupt multiple supply lineages and logistics corridors.';
-    displayName: 'Chokepoint (Uchiwake 内訳)';
+    description: 'A geographic bottleneck whose disruption would significantly impact global supply chains.';
+    displayName: 'Chokepoint';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +167,24 @@ export interface Chokepoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      corridors: $ObjectMetadata.Link<LogisticsCorridor, false>;
+      corridorsPassing: $ObjectMetadata.Link<LogisticsCorridor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +194,15 @@ export interface Chokepoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChokepointType'
-       */
-      chokepointType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisruptionSeverityScore'
+       *   display name: 'DisruptionRiskScore'
        */
-      disruptionSeverityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      disruptionRiskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +224,9 @@ export interface Chokepoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExportDependenceRatio'
+       *   display name: 'ExportDependencyRatio'
        */
-      exportDependenceRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      exportDependencyRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +236,27 @@ export interface Chokepoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'HasAlternativeRoute'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      hasAlternativeRoute: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'LastFlaggedAt'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      lastFlaggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

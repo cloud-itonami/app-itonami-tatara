@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagChokepointDependency {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chokepointName: {
-      displayName: 'ChokepointName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    chokepointType: {
-      displayName: 'ChokepointType';
+    chokepointName: {
+      displayName: 'ChokepointName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -29,10 +29,10 @@ export namespace flagChokepointDependency {
       nullable: false;
       type: 'timestamp';
     };
-    disruptionSeverityScore: {
-      displayName: 'DisruptionSeverityScore';
+    disruptionRiskScore: {
+      displayName: 'DisruptionRiskScore';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     egressPermitted: {
@@ -53,10 +53,10 @@ export namespace flagChokepointDependency {
       nullable: false;
       type: 'string';
     };
-    exportDependenceRatio: {
-      displayName: 'ExportDependenceRatio';
+    exportDependencyRatio: {
+      displayName: 'ExportDependencyRatio';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     governanceStatus: {
@@ -65,17 +65,29 @@ export namespace flagChokepointDependency {
       nullable: false;
       type: 'string';
     };
-    latitude: {
-      displayName: 'Latitude';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    longitude: {
-      displayName: 'Longitude';
+    hasAlternativeRoute: {
+      displayName: 'HasAlternativeRoute';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'boolean';
+    };
+    lastFlaggedAt: {
+      displayName: 'LastFlaggedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +104,16 @@ export namespace flagChokepointDependency {
   };
 
   /**
-   * Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.
+   * Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.
    */
   export interface Params {
-    readonly chokepointName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly chokepointType: ActionParam.PrimitiveType<'string'>;
+    readonly chokepointName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disruptionSeverityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly disruptionRiskScore: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +121,17 @@ export namespace flagChokepointDependency {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly exportDependenceRatio?: ActionParam.PrimitiveType<'double'> | null;
+    readonly exportDependencyRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly latitude: ActionParam.PrimitiveType<'double'>;
+    readonly hasAlternativeRoute?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly longitude?: ActionParam.PrimitiveType<'double'> | null;
+    readonly lastFlaggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace flagChokepointDependency {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.
+     * Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagChokepointDependency.Params,
@@ -140,30 +156,32 @@ export namespace flagChokepointDependency {
 }
 
 /**
- * Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.
+ * Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} chokepointName
- * @param {ActionParam.PrimitiveType<"string">} chokepointType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [disruptionSeverityScore]
+ * @param {ActionParam.PrimitiveType<"double">} disruptionRiskScore
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [exportDependenceRatio]
+ * @param {ActionParam.PrimitiveType<"double">} exportDependencyRatio
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} latitude
- * @param {ActionParam.PrimitiveType<"double">} [longitude]
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasAlternativeRoute]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastFlaggedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagChokepointDependency extends ActionDefinition<flagChokepointDependency.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagChokepointDependency';
-    description: 'Update the export-dependence ratio and disruption severity score for a chokepoint based on latest corridor volume data.';
+    description: 'Flag a chokepoint as a critical dependency when export dependency ratio exceeds the configured threshold.';
     displayName: 'Flag Chokepoint Dependency';
     modifiedEntities: {
       Chokepoint: {

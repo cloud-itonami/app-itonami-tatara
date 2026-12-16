@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPlantFacility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     countryCode: {
       displayName: 'CountryCode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -51,7 +57,7 @@ export namespace registerPlantFacility {
       displayName: 'FloorAreaSquareMeters';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -74,8 +80,20 @@ export namespace registerPlantFacility {
     longitude: {
       displayName: 'Longitude';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,12 @@ export namespace registerPlantFacility {
   };
 
   /**
-   * Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.
+   * Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.
    */
   export interface Params {
-    readonly countryCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly countryCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +127,7 @@ export namespace registerPlantFacility {
 
     readonly facilityName: ActionParam.PrimitiveType<'string'>;
 
-    readonly floorAreaSquareMeters?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly floorAreaSquareMeters?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
@@ -115,7 +135,11 @@ export namespace registerPlantFacility {
 
     readonly latitude: ActionParam.PrimitiveType<'double'>;
 
-    readonly longitude: ActionParam.PrimitiveType<'double'>;
+    readonly longitude?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPlantFacility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.
+     * Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPlantFacility.Params,
@@ -140,30 +164,33 @@ export namespace registerPlantFacility {
 }
 
 /**
- * Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.
+ * Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [countryCode]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} countryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} facilityName
- * @param {ActionParam.PrimitiveType<"integer">} [floorAreaSquareMeters]
+ * @param {ActionParam.PrimitiveType<"double">} [floorAreaSquareMeters]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} [headcountEstimate]
  * @param {ActionParam.PrimitiveType<"double">} latitude
- * @param {ActionParam.PrimitiveType<"double">} longitude
+ * @param {ActionParam.PrimitiveType<"double">} [longitude]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPlantFacility extends ActionDefinition<registerPlantFacility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPlantFacility';
-    description: 'Create or update a manufacturing plant record with geographic coordinates, employment aggregate, floor area, and ISIC sector classification.';
+    description: 'Register a new manufacturing plant facility with geographic coordinates, employment estimates, and production capacity data.';
     displayName: 'Register Plant Facility';
     modifiedEntities: {
       ManufacturingPlant: {
